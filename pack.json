@@ -1,0 +1,13 @@
+{
+  "name": "rigSQLite",
+  "url": "https://github.com/rigkid/rigSQLite.git",
+  "ref": "main",
+  "version": "0.1.0",
+  "author": "Rigkid",
+  "license": "MIT Rigkid Contributors",
+  "description": "SQLite file I/O — thin RAII helper over the amalgamation. No ORM.",
+  "dependencies": [],
+  "include_paths": [
+    "src"
+  ]
+}
