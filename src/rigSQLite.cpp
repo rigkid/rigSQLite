@@ -1,9 +1,10 @@
 #include "rigSQLite.h"
 
+#include "core/pack/PackRegistry.h"
+#include "core/RigKitEngine.h"
+
 #include <memory>
 #include <spdlog/spdlog.h>
-#include "core/RigKitEngine.h"
-#include "core/pack/PackRegistry.h"
 
 namespace rigkit {
 

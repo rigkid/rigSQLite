@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+
 #include "core/IApp.h"
 #include "core/util/CommandLineArgs.h"
 #include "SqliteDb.h"

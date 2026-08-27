@@ -1,22 +1,23 @@
 #include "app.h"
 
+#include "core/pack/MPack.h"
+#include "core/RigKitEngine.h"
+#include "core/util/AppPaths.h"
+#include "rendering/U_gladGlfw.h"
+#include "packs/rigComponent/src/rigComponent.h"
+#include "packs/rigImGui/src/Mui.h"
+#include "packs/rigImGui/src/MWindow.h"
+#include "packs/rigImGui/src/rigImGui.h"
+#include "packs/rigProject/src/rigProject.h"
+#include "packs/rigSystems/src/rigSystems.h"
+#include "imgui_internal.h"
+#include "NotesWindow.h"
+#include "rigSQLite.h"
+
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
 #include <spdlog/spdlog.h>
-#include "NotesWindow.h"
-#include "core/RigKitEngine.h"
-#include "core/pack/MPack.h"
-#include "core/util/AppPaths.h"
-#include "imgui_internal.h"
-#include "packs/rigComponent/src/rigComponent.h"
-#include "packs/rigImGui/src/MWindow.h"
-#include "packs/rigImGui/src/Mui.h"
-#include "packs/rigImGui/src/rigImGui.h"
-#include "packs/rigProject/src/rigProject.h"
-#include "packs/rigSystems/src/rigSystems.h"
-#include "rigSQLite.h"
-#include "rendering/U_gladGlfw.h"
 
 namespace {
 
@@ -44,7 +45,7 @@ std::int64_t nowUnix() {
 SqliteApp::SqliteApp() {
 	window().width = 960;
 	window().height = 640;
-	window().title = "rigSQLite — notes";
+	window().title = "rigSQLite - notes";
 	settings().appName = "sqlite";
 }
 
@@ -54,7 +55,7 @@ void SqliteApp::parseCommandLineArgs(const rigkit::CommandLineArgs& args) {
 		m_smoke = true;
 	}
 	if (args.hasFlag("help") || args.hasFlag("h")) {
-		std::cout << "sqlite — rigSQLite notes app\n\n"
+		std::cout << "sqlite - rigSQLite notes app\n\n"
 				  << "  --smoke-sqlite    Open db, insert, query, update, delete, exit\n"
 				  << "  --help\n";
 		std::exit(0);
@@ -298,7 +299,7 @@ bool SqliteApp::runSmoke() {
 void SqliteApp::setupUi() {
 	auto* ui = getEngine()->getUiManager();
 	if (!ui) {
-		spdlog::warn("sqlite: no IMui — rigImGui failed to attach");
+		spdlog::warn("sqlite: no IMui - rigImGui failed to attach");
 		return;
 	}
 	auto* mui = dynamic_cast<rigkit::Mui*>(ui);
