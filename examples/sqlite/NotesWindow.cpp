@@ -90,7 +90,7 @@ const char* listLabel(const std::string& titleText, const std::string& bodyText,
 
 } // namespace
 
-NotesWindow::NotesWindow(SqliteApp* app) : rigkit::IWindow("Notes", 0), m_app(app) {}
+NotesWindow::NotesWindow(SqliteApp* app) : rigkit::ImGuiPanel("Notes", 0), m_app(app) {}
 
 void NotesWindow::renderContents() {
 	if (!m_app) {
