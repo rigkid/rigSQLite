@@ -306,7 +306,7 @@ void SqliteApp::setupUi() {
 	if (mui) {
 		mui->addAllHostPanels();
 	}
-	auto* wm = ui->getWindowManager();
+	auto* wm = mui ? mui->getWindowManager() : nullptr;
 	if (!wm) {
 		return;
 	}

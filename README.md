@@ -1,7 +1,5 @@
 # rigSQLite
 
-![preview](examples/sqlite/img/preview.png)
-
 SQLite file I/O for **RigKit**. Vendors the official amalgamation and exposes a thin RAII helper. There is no ORM and no schedule/calendar POD in this pack.
 
 ```cpp
