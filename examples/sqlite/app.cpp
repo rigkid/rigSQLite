@@ -1,17 +1,17 @@
 #include "app.h"
 
-#include "core/pack/MPack.h"
-#include "core/RigKitEngine.h"
-#include "core/util/AppPaths.h"
 #include "rendering/U_gladGlfw.h"
+#include "core/RigKitEngine.h"
+#include "core/pack/MPack.h"
+#include "core/util/AppPaths.h"
 #include "packs/rigComponent/src/rigComponent.h"
-#include "packs/rigImGui/src/Mui.h"
 #include "packs/rigImGui/src/MWindow.h"
+#include "packs/rigImGui/src/Mui.h"
 #include "packs/rigImGui/src/rigImGui.h"
 #include "packs/rigProject/src/rigProject.h"
 #include "packs/rigSystems/src/rigSystems.h"
-#include "imgui_internal.h"
 #include "NotesWindow.h"
+#include "imgui_internal.h"
 #include "rigSQLite.h"
 
 #include <cstdlib>
@@ -24,17 +24,16 @@ namespace {
 using V = rig::sqlite::Value;
 
 const char* kWelcomeTitle = "Welcome";
-const char* kWelcomeBody =
-	"This example is a small notes app on rigSQLite.\n"
-	"\n"
-	"Notes live in <exeDir>/data/sqlite/demo.sqlite.\n"
-	"\n"
-	"- New creates a row\n"
-	"- Edits save when you switch notes, press Ctrl+S, or click Save\n"
-	"- Delete removes the selected row\n"
-	"\n"
-	"Bodies are plain text. A markdown preview would come from a separate "
-	"present pack, not from this database helper.\n";
+const char* kWelcomeBody = "This example is a small notes app on rigSQLite.\n"
+						   "\n"
+						   "Notes live in <exeDir>/data/sqlite/demo.sqlite.\n"
+						   "\n"
+						   "- New creates a row\n"
+						   "- Edits save when you switch notes, press Ctrl+S, or click Save\n"
+						   "- Delete removes the selected row\n"
+						   "\n"
+						   "Bodies are plain text. A markdown preview would come from a separate "
+						   "present pack, not from this database helper.\n";
 
 std::int64_t nowUnix() {
 	return static_cast<std::int64_t>(std::time(nullptr));

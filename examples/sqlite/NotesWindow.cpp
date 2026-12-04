@@ -41,11 +41,10 @@ bool containsI(const std::string& hay, const std::string& needle) {
 	if (needle.empty()) {
 		return true;
 	}
-	return std::search(hay.begin(), hay.end(), needle.begin(), needle.end(),
-					   [](char a, char b) {
-						   return std::tolower(static_cast<unsigned char>(a)) ==
-								  std::tolower(static_cast<unsigned char>(b));
-					   }) != hay.end();
+	return std::search(hay.begin(), hay.end(), needle.begin(), needle.end(), [](char a, char b) {
+			   return std::tolower(static_cast<unsigned char>(a)) ==
+					  std::tolower(static_cast<unsigned char>(b));
+		   }) != hay.end();
 }
 
 void firstLine(const std::string& text, char* out, size_t outSize) {
@@ -140,7 +139,8 @@ void NotesWindow::drawList() {
 		const std::string& title = selected ? m_app->draftTitle() : note.title;
 		const std::string& body = selected ? m_app->draftBody() : note.body;
 		ImGui::PushID(note.id);
-		if (ImGui::Selectable(listLabel(title, body, note.updated, label, sizeof(label)), selected)) {
+		if (ImGui::Selectable(listLabel(title, body, note.updated, label, sizeof(label)),
+							  selected)) {
 			m_app->selectNote(note.id);
 		}
 		ImGui::PopID();
@@ -155,7 +155,8 @@ void NotesWindow::drawEditor() {
 	}
 
 	ImGui::PushID(m_app->selectedId());
-	if (ImGui::Button("Save") || (ImGui::GetIO().KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_S, false))) {
+	if (ImGui::Button("Save") ||
+		(ImGui::GetIO().KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_S, false))) {
 		m_app->saveSelected();
 	}
 	ImGui::SameLine();
